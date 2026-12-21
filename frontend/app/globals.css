@@ -1,0 +1,18 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { background: #F5F4F0; }
+body { @apply font-sans text-ink antialiased; font-feature-settings: "tnum" 1; }
+.eyebrow { @apply font-sans text-[10.5px] font-semibold uppercase tracking-[0.14em] text-mute; }
+.panel { @apply rounded-panel border border-line bg-surface; }
+.num { @apply font-mono tabular-nums; }
+.btn { @apply inline-flex items-center gap-2 rounded-panel border px-3.5 py-2 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+.btn-ghost { @apply border-line bg-surface text-ink hover:bg-paper; }
+.btn-dark { @apply border-graphite bg-graphite text-white hover:bg-graphite-3; }
+.field { @apply rounded-panel border border-line bg-surface px-3 py-2 text-[13px] text-ink outline-none focus:border-graphite; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 var(--ring, rgba(185,28,28,.45)); } 100% { box-shadow: 0 0 0 14px transparent; } }
+.pulse { animation: pulse-ring 1.8s ease-out infinite; }
+@keyframes buzz { 0%,100% { transform: translateX(0);} 20% { transform: translateX(-2px);} 40% { transform: translateX(2px);} 60% { transform: translateX(-1px);} 80% { transform: translateX(1px);} }
+.buzz { animation: buzz .5s ease-in-out 2; }
+@media (prefers-reduced-motion: reduce) { .pulse, .buzz { animation: none; } }

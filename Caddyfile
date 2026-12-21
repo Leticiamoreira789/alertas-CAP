@@ -1,0 +1,13 @@
+# APP_DOMAIN: domínio próprio ou IP-COM-TRACOS.sslip.io (ex.: 203-0-113-10.sslip.io)
+# "localhost" usa certificado interno do Caddy (apenas para testes locais).
+{$APP_DOMAIN:localhost} {
+	encode gzip
+
+	handle /api/* {
+		reverse_proxy backend:8000
+	}
+
+	handle {
+		reverse_proxy frontend:3000
+	}
+}
